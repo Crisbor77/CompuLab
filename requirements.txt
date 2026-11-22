@@ -1,0 +1,3 @@
+# Sin dependencias de ejecución en esta etapa.
+# Herramienta prevista para las pruebas unitarias y de arquitectura.
+pytest>=8.0,<10.0
