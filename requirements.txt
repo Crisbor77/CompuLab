@@ -1,3 +1,4 @@
-# Sin dependencias de ejecución en esta etapa.
+# Base de zonas horarias para zoneinfo ("America/Costa_Rica"); Windows no la incluye.
+tzdata>=2024.1
 # Herramienta prevista para las pruebas unitarias y de arquitectura.
 pytest>=8.0,<10.0
