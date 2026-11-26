@@ -26,26 +26,29 @@ Hoy todo se gestiona de forma manual (hojas de cálculo, correo y mensajería), 
 
 ## 🚦 Estado del proyecto
 
-> ⚠️ **Fase actual: diseño.** El repositorio todavía no contiene código ejecutable. Ninguna funcionalidad está implementada.
+> **Fase actual: núcleo ejecutable.** Los tres casos de uso exigidos (asignar turno, reservar máquina y cerrar mes) están implementados con adaptadores en memoria; el resto del sistema se diseña, pero no se programa.
 
 | Elemento | Estado |
 |---|---|
 | Enunciado y alcance definidos | ✅ Completado |
 | Repositorio y README | ✅ Creado |
+| Contratos, modelo de dominio y puertos (`docs/`) | ✅ Borrador para revisión del equipo |
+| Núcleo ejecutable, pruebas y funciones de aptitud | ✅ Implementado |
+| Pantallas con datos simulados (`presentation/`) | ✅ Implementado |
 
 ## ✨ Funcionalidades previstas
 
 | Módulo | Funcionalidad | Estado |
 |---|---|---|
-| Reclutamiento | Convocatoria semestral, postulación por bloques horarios, entrevistas, admisión con categoría y tope de horas, rechazo | ⏳ Pendiente |
-| Asistentes | Renuncia y baja; los turnos futuros quedan sin cubrir y se avisa para reasignarlos | ⏳ Pendiente |
-| Horarios | Un turno = un laboratorio, un día y un asistente; sin traslapes, sin exceder el tope semanal y solo en bloques declarados (salvo aceptación del asistente) | ⏳ Pendiente |
-| Cambios de turno | Oferta entre asistentes del mismo laboratorio, aprobación del coordinador y revalidación de reglas | ⏳ Pendiente |
-| Marcaje | Registro de entrada y salida; turnos sin entrada quedan como no cubiertos | ⏳ Pendiente |
-| Máquinas | Reserva solo dentro de franjas con turno activo (máx. 2 h, 1 activa por estudiante, 6 h por semana, liberación automática si no se llega en 15 min) | ⏳ Pendiente |
-| Mantenimiento | Marcar máquinas fuera de servicio, cancelar sus reservas futuras y avisar a los afectados | ⏳ Pendiente |
-| Cierre mensual | Cálculo de pago con recargo por turnos desde las 6 p. m. y fines de semana, y archivo para la oficina de Becas | ⏳ Pendiente |
-| Reportes | Turnos sin cubrir y uso o fuera de servicio de máquinas por laboratorio y semana | ⏳ Pendiente |
+| Reclutamiento | Convocatoria semestral, postulación por bloques horarios, entrevistas, admisión con categoría y tope de horas, rechazo | 📐 Solo diseño |
+| Asistentes | Renuncia y baja; los turnos futuros quedan sin cubrir y se avisa para reasignarlos | 📐 Solo diseño |
+| Horarios | Un turno = un laboratorio, un día y un asistente; sin traslapes, sin exceder el tope semanal y solo en bloques declarados (salvo aceptación del asistente) | ✅ Asignar turno implementado |
+| Cambios de turno | Oferta entre asistentes del mismo laboratorio, aprobación del coordinador y revalidación de reglas | 📐 Solo diseño |
+| Marcaje | Registro de entrada y salida; turnos sin entrada quedan como no cubiertos | 🟡 Modelo implementado; flujo solo diseñado |
+| Máquinas | Reserva solo dentro de franjas con turno activo (máx. 2 h, 1 activa por estudiante, 6 h por semana, liberación automática si no se llega en 15 min) | ✅ Reservar máquina implementado |
+| Mantenimiento | Marcar máquinas fuera de servicio, cancelar sus reservas futuras y avisar a los afectados | 📐 Solo diseño |
+| Cierre mensual | Cálculo de pago con recargo por turnos desde las 6 p. m. y fines de semana, y archivo para la oficina de Becas | ✅ Implementado; formato del archivo provisional |
+| Reportes | Turnos sin cubrir y uso o fuera de servicio de máquinas por laboratorio y semana | 📐 Solo diseño |
 
 ## 🛠️ Tecnologías
 
@@ -57,22 +60,28 @@ Hoy todo se gestiona de forma manual (hojas de cálculo, correo y mensajería), 
 | Base de datos | PostgreSQL 14 |
 | Licencias | Solo software de código abierto |
 
-**Pendientes de decidir por el equipo:** lenguaje de programación, framework de interfaz, librería de pruebas y herramienta para funciones de aptitud.
+**Decididas por el equipo** (acuerdos v1.2): Python 3.10 o superior, pytest para pruebas y funciones de aptitud, arquitectura hexagonal como monolito modular, y pantallas en HTML, CSS y JavaScript sin framework.
 
 ## 🗂️ Estructura del proyecto
 
 ```text
 CompuLab/
-├── .git/        # Control de versiones
-└── README.md    # Este documento
+├── domain/          # Entidades, objetos de valor, puertos y servicios de dominio
+├── application/     # Los tres casos de uso
+├── infrastructure/  # Adaptadores en memoria y reloj del sistema
+├── presentation/    # Pantallas con datos simulados
+├── tests/           # Pruebas por capa y funciones de aptitud
+├── docs/            # Enunciado, contratos, modelo de dominio y puertos
+├── demo.py          # Demostración de los tres casos integrados
+└── README.md        # Instalación y pruebas
 ```
 
 ## 📋 Entregables
 
 | # | Entregable | Estado |
 |---|---|---|
-| A | **Documento de diseño**: requerimientos, casos de uso, atributos de calidad, arquitectura, ADR, componentes, clases, comportamiento, patrones, trazabilidad, evaluación grupal, bitácora, UX/UI y diseño de BD | ⏳ Pendiente |
-| B | **Núcleo ejecutable**: pantallas, 3 casos de uso de punta a punta, clases de dominio, dependencias inyectadas, pruebas y funciones de aptitud | ⏳ Pendiente |
+| A | **Documento de diseño**: requerimientos, casos de uso, atributos de calidad, arquitectura, ADR, componentes, clases, comportamiento, patrones, trazabilidad, evaluación grupal, bitácora, UX/UI y diseño de BD | 🟡 En progreso: contratos, modelo de dominio y puertos en `docs/` |
+| B | **Núcleo ejecutable**: pantallas, 3 casos de uso de punta a punta, clases de dominio, dependencias inyectadas, pruebas y funciones de aptitud | ✅ Implementado |
 
 <details>
 <summary>Casos de uso obligatorios del núcleo</summary>
