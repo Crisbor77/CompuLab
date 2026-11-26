@@ -4,28 +4,234 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CompuLab</title>
+  <meta name="description" content="Prototipo de CompuLab: asignar turnos, reservar máquinas y cerrar el mes con datos simulados.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
   <link rel="stylesheet" href="./css/estilos.css">
   <script src="./js/datos_simulados.js" defer></script>
   <script src="./js/app.js" defer></script>
+  <script src="./js/asignar_turno.js" defer></script>
+  <script src="./js/reservar_maquina.js" defer></script>
+  <script src="./js/cerrar_mes.js" defer></script>
 </head>
 <body>
-  <header>
-    <h1>CompuLab</h1>
-    <p>Prototipo de presentación con datos simulados.</p>
+  <a class="saltar" href="#contenido">Ir al contenido</a>
+
+  <header class="barra">
+    <div class="marca">
+      <svg class="marca-icono" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="2" y="3" width="6" height="5" rx="1"></rect>
+        <rect x="9" y="3" width="6" height="5" rx="1"></rect>
+        <rect x="16" y="3" width="6" height="5" rx="1" class="marca-libre"></rect>
+        <rect x="2" y="10" width="6" height="5" rx="1" class="marca-libre"></rect>
+        <rect x="9" y="10" width="6" height="5" rx="1"></rect>
+        <rect x="16" y="10" width="6" height="5" rx="1"></rect>
+        <rect x="2" y="18" width="20" height="3" rx="1.5" class="marca-franja"></rect>
+      </svg>
+      <div>
+        <p class="marca-nombre">CompuLab</p>
+        <p class="marca-sub">Laboratorios de la Escuela de Computación</p>
+      </div>
+    </div>
+    <p class="aviso-simulado" role="note">
+      Prototipo con datos simulados. No se conecta a la base de datos ni guarda cambios al recargar.
+    </p>
   </header>
-  <main>
-    <section id="asignar-turno" aria-labelledby="titulo-asignar-turno">
-      <h2 id="titulo-asignar-turno">Asignar turno</h2>
-      <p>Vista pendiente de implementación.</p>
+
+  <nav class="pestanas" aria-label="Tareas">
+    <div role="tablist" aria-label="Tareas" class="pestanas-lista">
+      <button role="tab" id="tab-asignar" aria-controls="vista-asignar" aria-selected="true">
+        <span class="pestana-tarea">Asignar turno</span>
+        <span class="pestana-rol">Coordinación de laboratorio</span>
+      </button>
+      <button role="tab" id="tab-reservar" aria-controls="vista-reservar" aria-selected="false" tabindex="-1">
+        <span class="pestana-tarea">Reservar máquina</span>
+        <span class="pestana-rol">Estudiante</span>
+      </button>
+      <button role="tab" id="tab-cerrar" aria-controls="vista-cerrar" aria-selected="false" tabindex="-1">
+        <span class="pestana-tarea">Cerrar mes</span>
+        <span class="pestana-rol">Coordinación de soporte</span>
+      </button>
+    </div>
+  </nav>
+
+  <main id="contenido" tabindex="-1">
+    <!-- ============================ Asignar turno ============================ -->
+    <section id="vista-asignar" role="tabpanel" aria-labelledby="tab-asignar" class="vista">
+      <div class="vista-cabecera">
+        <h1>Asignar turno</h1>
+        <p>Semana del lunes 16 al domingo 22 de noviembre de 2026.</p>
+      </div>
+
+      <div class="dos-columnas">
+        <form id="form-turno" class="formulario" novalidate>
+          <div id="errores-turno" class="resumen-errores" tabindex="-1" hidden></div>
+
+          <div class="campo">
+            <label for="turno-laboratorio">Laboratorio</label>
+            <select id="turno-laboratorio"></select>
+          </div>
+
+          <div class="campo">
+            <label for="turno-asistente">Asistente</label>
+            <select id="turno-asistente" aria-describedby="turno-asistente-ayuda"></select>
+            <p id="turno-asistente-ayuda" class="ayuda"></p>
+          </div>
+
+          <div class="campo">
+            <label for="turno-dia">Día</label>
+            <select id="turno-dia"></select>
+          </div>
+
+          <div class="campo-par">
+            <div class="campo">
+              <label for="turno-inicio">Hora de inicio</label>
+              <input id="turno-inicio" type="time" step="900" value="13:00">
+            </div>
+            <div class="campo">
+              <label for="turno-fin">Hora de fin</label>
+              <input id="turno-fin" type="time" step="900" value="16:00">
+            </div>
+          </div>
+
+          <div id="turno-aceptacion" class="aceptacion" hidden>
+            <input id="turno-acepta" type="checkbox">
+            <label for="turno-acepta" id="turno-acepta-texto"></label>
+          </div>
+
+          <section class="reglas" aria-labelledby="reglas-turno-titulo">
+            <h2 id="reglas-turno-titulo">Reglas que debe cumplir el turno</h2>
+            <ul id="reglas-turno" class="reglas-lista"></ul>
+          </section>
+
+          <button type="submit" class="boton boton-primario">Asignar turno</button>
+        </form>
+
+        <div class="visual">
+          <div class="visual-cabecera">
+            <h2 id="horario-titulo">Horario de Laboratorio 1</h2>
+            <ul class="leyenda" aria-label="Leyenda del horario">
+              <li><span class="muestra muestra-turno"></span>Turno asignado: laboratorio abierto</li>
+              <li><span class="muestra muestra-nuevo"></span>Turno que va a asignar</li>
+              <li><span class="muestra muestra-disponible"></span>Disponibilidad declarada</li>
+            </ul>
+          </div>
+          <div class="desplazable" tabindex="0" role="region" aria-labelledby="horario-titulo">
+            <div id="grilla-horario" class="grilla"></div>
+          </div>
+          <div id="panel-asistente" class="panel-dato"></div>
+        </div>
+      </div>
     </section>
-    <section id="reservar-maquina" aria-labelledby="titulo-reservar-maquina">
-      <h2 id="titulo-reservar-maquina">Reservar máquina</h2>
-      <p>Vista pendiente de implementación.</p>
+
+    <!-- ============================ Reservar máquina ============================ -->
+    <section id="vista-reservar" role="tabpanel" aria-labelledby="tab-reservar" class="vista" hidden>
+      <div class="vista-cabecera">
+        <h1>Reservar máquina</h1>
+        <p>Hola, Luis. Ahora son las 07:00 del miércoles 18 de noviembre (hora simulada).</p>
+      </div>
+
+      <div class="dos-columnas">
+        <form id="form-reserva" class="formulario" novalidate>
+          <div id="errores-reserva" class="resumen-errores" tabindex="-1" hidden></div>
+
+          <div class="campo">
+            <label for="reserva-dia">Día</label>
+            <select id="reserva-dia"></select>
+          </div>
+
+          <div class="campo-par">
+            <div class="campo">
+              <label for="reserva-inicio">Desde</label>
+              <input id="reserva-inicio" type="time" step="900" value="09:00">
+            </div>
+            <div class="campo">
+              <label for="reserva-fin">Hasta</label>
+              <input id="reserva-fin" type="time" step="900" value="11:00">
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="reserva-maquina">Máquina</label>
+            <select id="reserva-maquina" aria-describedby="reserva-maquina-ayuda"></select>
+            <p id="reserva-maquina-ayuda" class="ayuda">También puede elegirla en el plano del laboratorio.</p>
+          </div>
+
+          <section class="reglas" aria-labelledby="reglas-reserva-titulo">
+            <h2 id="reglas-reserva-titulo">Reglas de la reserva</h2>
+            <ul id="reglas-reserva" class="reglas-lista"></ul>
+          </section>
+
+          <button type="submit" id="boton-reservar" class="boton boton-primario">Reservar</button>
+        </form>
+
+        <div class="visual">
+          <div class="visual-cabecera">
+            <h2 id="apertura-titulo">Laboratorio 1 abierto</h2>
+            <p class="ayuda">El laboratorio abre solo mientras hay un asistente de turno. Solo puede reservar dentro de la franja ámbar.</p>
+          </div>
+          <div id="linea-apertura" class="linea-apertura"></div>
+
+          <h2 id="plano-titulo" class="subtitulo">Plano de Laboratorio 1</h2>
+          <ul class="leyenda" aria-label="Leyenda del plano">
+            <li><span class="muestra muestra-libre"></span>Libre en su horario</li>
+            <li><span class="muestra muestra-ocupada"></span>Reservada en su horario</li>
+            <li><span class="muestra muestra-fuera"></span>Fuera de servicio</li>
+          </ul>
+          <div id="plano" class="plano" role="group" aria-labelledby="plano-titulo"></div>
+
+          <div id="panel-estudiante" class="panel-dato"></div>
+        </div>
+      </div>
     </section>
-    <section id="cerrar-mes" aria-labelledby="titulo-cerrar-mes">
-      <h2 id="titulo-cerrar-mes">Cerrar mes</h2>
-      <p>Vista pendiente de implementación.</p>
+
+    <!-- ============================ Cerrar mes ============================ -->
+    <section id="vista-cerrar" role="tabpanel" aria-labelledby="tab-cerrar" class="vista" hidden>
+      <div class="vista-cabecera">
+        <h1>Cerrar mes</h1>
+        <p>Hoy es 1 de diciembre de 2026, 08:00 (hora simulada). Un mes cerrado no se vuelve a calcular ni se corrige.</p>
+      </div>
+
+      <div class="cierre-controles">
+        <div class="campo">
+          <label for="cierre-periodo">Mes</label>
+          <select id="cierre-periodo">
+            <option value="2026-11">Noviembre de 2026</option>
+            <option value="2026-10">Octubre de 2026</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="dos-columnas dos-columnas-cierre">
+        <section class="formulario" aria-labelledby="condiciones-titulo">
+          <h2 id="condiciones-titulo">Antes de cerrar</h2>
+          <ul id="condiciones-cierre" class="reglas-lista"></ul>
+          <div id="acciones-cierre"></div>
+        </section>
+
+        <section class="visual" aria-labelledby="resultado-titulo">
+          <div class="visual-cabecera">
+            <h2 id="resultado-titulo">Pago por asistente</h2>
+          </div>
+          <div id="resultado-cierre"></div>
+        </section>
+      </div>
     </section>
   </main>
+
+  <div id="anuncio" class="solo-lectores" aria-live="polite"></div>
+  <div id="aviso-flotante" class="aviso-flotante" role="status" hidden></div>
+
+  <dialog id="dialogo" class="dialogo" aria-labelledby="dialogo-titulo" aria-describedby="dialogo-texto">
+    <form method="dialog">
+      <h2 id="dialogo-titulo"></h2>
+      <p id="dialogo-texto"></p>
+      <div class="dialogo-acciones">
+        <button value="cancelar" class="boton boton-secundario">Volver</button>
+        <button value="confirmar" id="dialogo-confirmar" class="boton boton-primario"></button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>
