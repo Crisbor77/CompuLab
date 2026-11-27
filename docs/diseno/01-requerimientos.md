@@ -13,7 +13,7 @@ administrativo, sino **asistentes estudiantiles** becados que trabajan por turno
 | **Estudiante de la Escuela** | Se postula como asistente y reserva máquinas. Es el usuario más numeroso. |
 | **Directorio institucional** (externo, Centro de Cómputo) | Identifica a quien entra al sistema. |
 | **Oficina de Becas** (externa) | Fija el tope de horas y recibe una vez al mes el archivo con lo que se debe pagar. |
-| **Planilla** (externa) | Recibe el resultado del cierre. Está pendiente confirmar si es el mismo destino que Becas (pregunta 3 al profesor). |
+| **Planilla** (externa) | Recibe el resultado del cierre. Se asume que es el mismo destino que Becas (supuesto 3 de los acuerdos). |
 
 ```mermaid
 flowchart LR

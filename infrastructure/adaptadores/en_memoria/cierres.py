@@ -32,8 +32,8 @@ class RepositorioCierresEnMemoria:
 class GeneradorArchivoBecasEnMemoria:
     """Implementa ``GeneradorArchivoBecas`` con un CSV **provisional** en memoria.
 
-    El formato institucional depende de la pregunta 3 al profesor (si Becas y
-    Planilla son el mismo destino). Este formato no se declara como el oficial:
+    El formato institucional no está definido (supuesto 3 de los acuerdos: Becas
+    y Planilla son el mismo destino). Este formato no se declara como el oficial:
     el nombre del archivo lo indica. No escribe en disco.
     """
 

@@ -1,7 +1,8 @@
 """Cálculo del cierre mensual (contrato 3, «Reglas de cálculo»).
 
 Recibe los datos ya cargados por el caso de uso; no consulta repositorios ni el
-reloj. Reglas marcadas como [Propuesta] en ``docs/contratos.md``:
+reloj. Reglas que el enunciado no define, aprobadas por el equipo y fijadas en
+``docs/contratos.md``:
 
 - Un marcaje que cruza el fin de mes se divide por calendario.
 - Tope semanal: los minutos de cada semana se ordenan cronológicamente; se pagan

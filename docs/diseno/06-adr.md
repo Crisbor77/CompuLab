@@ -1,7 +1,8 @@
 # 6. Decisiones de arquitectura (ADR)
 
 Cada decisión tiene estado, contexto, decisión, consecuencias y alternativas descartadas.
-**Aceptada** significa acordada por el equipo (acuerdos v1.2); **Propuesta**, pendiente de confirmar.
+**Aceptada** significa acordada por el equipo (acuerdos del repositorio); **Propuesta**, pendiente de
+confirmar. Hoy todas las decisiones están aceptadas.
 
 ---
 
@@ -39,7 +40,7 @@ es leer archivos. El `Reloj` y los adaptadores usan `ZoneInfo`.
 **Consecuencias:** (+) Sin ambigüedad en los cálculos. (−) Requiere `tzdata` en Windows.
 
 ## ADR-004 · Dinero con Decimal y una sola regla de redondeo
-**Estado:** aceptada la parte de `Decimal`; la regla de redondeo es **[Propuesta]**.
+**Estado:** aceptada, incluida la regla de redondeo (aprobada por el equipo el 27/11/2026).
 **Decisión:** tarifas, porcentajes y montos en `Decimal`. Se acumula `minutos × tarifa × factor` sin
 redondeos intermedios, se divide entre 60 una sola vez y se redondea el total de cada asistente a
 céntimos con `ROUND_HALF_UP` (`redondear_monto`).
@@ -94,13 +95,13 @@ solo la dispara.
 **Consecuencias:** (+) Reintentos seguros. (−) No hay un sistema de entregas ni de acuses (fuera del alcance).
 
 ## ADR-010 · Turnos que cruzan la medianoche
-**Estado:** aceptada provisionalmente (pregunta 4 al profesor).
+**Estado:** aceptada, con el supuesto 4 de los acuerdos (el enunciado no fija un horario de cierre).
 **Decisión:**
 - Se permiten.
 - La disponibilidad se valida por tramo diario (`dividir_por_dia`). Como `BloqueDisponibilidad` no puede
   terminar a las 24:00, un bloque que termina a las 23:59 cubre hasta la medianoche.
 - El tope se reparte por semana (`dividir_por_semana`).
-**Consecuencias:** si el profesor confirma que los laboratorios cierran antes de la medianoche, se retira
+**Consecuencias:** si el profesor indica que los laboratorios cierran antes de la medianoche, se retira
 esa convención sin afectar el resto.
 
 ## ADR-011 · Frontend desacoplado sin framework
@@ -125,8 +126,8 @@ dinámicas construidas con cadenas.
 **Decisión:** el cierre se rechaza con la lista de asistentes afectados y no guarda nada. El coordinador
 corrige el marcaje (CU-19, solo diseño) y vuelve a cerrar.
 
-## ADR-014 · Reglas de pago pendientes de confirmar
-**Estado:** **[Propuesta]**.
+## ADR-014 · Reglas de pago que el enunciado no define
+**Estado:** aceptada (aprobada por el equipo el 27/11/2026).
 **Decisión:**
 - Las horas sobre el tope se determinan en orden cronológico dentro de cada semana.
 - Un marcaje que cruza el fin de mes se divide por calendario.

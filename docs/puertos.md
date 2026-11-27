@@ -41,7 +41,7 @@ Semántica:
   devuelven reservas en cualquier estado que se traslapan con ella, ordenadas por inicio.
 
 - `GeneradorArchivoBecas` recibe siempre un cierre ya guardado y aísla el formato del archivo. El
-  formato institucional sigue pendiente (pregunta 3 al profesor).
+  formato institucional no está definido (supuesto 3 de los acuerdos: Becas y Planilla son el mismo destino).
 
 ## `TarifasVigentes`
 

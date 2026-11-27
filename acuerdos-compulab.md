@@ -6,12 +6,12 @@
 |---|---|
 | **Proyecto** | CompuLab · curso Diseño de Software |
 | **Entrega** | Lunes 30 de noviembre de 2026 |
-| **Versión** | 1.3 · 27 de noviembre de 2026 |
+| **Versión** | 1.4 · 27 de noviembre de 2026 |
 | **Origen** | Revisión de `problemas-base-compulab.md` entre Daniel y sus compañeros, y revisión posterior de `revision_compulab_y_propuesta_agente.md` |
 
 **Confirmación del equipo:** ☑ Cristian Borbón · ☑ Mathias Viquez · ☑ Daniel Liao
 
-**Leyenda de estado:** Acordado · Supuesto adoptado; se cambia si el profesor indica otra cosa · Detalle por fijar al escribir los contratos
+**Leyenda de estado:** Acordado · Supuesto adoptado; se cambia si el profesor indica otra cosa
 
 ---
 
@@ -78,7 +78,7 @@ Antes de programar, se escriben los 3 contratos en `docs/contratos.md`: actor, p
 ### 4.4 Zona horaria ✅
 Una sola zona para todo el sistema: `America/Costa_Rica` (UTC-6, sin horario de verano). El puerto `Reloj` devuelve siempre fechas en esa zona y todas las franjas se construyen en ella. Se anota en un ADR.
 
-### 4.5 Turnos que cruzan la medianoche ✅ 
+### 4.5 Turnos que cruzan la medianoche ✅
 - **Se permiten** (el enunciado no los prohíbe). Se agrega una función que divide una franja por día (parecida a `dividir_por_semana`) y la verificación de disponibilidad revisa cada tramo.
 - Supuesto 4 (sección 8): el enunciado no fija un horario de cierre de los laboratorios, así que los turnos nocturnos se permiten. Si el profesor indica que cierran antes de la medianoche, esta parte se elimina.
 
@@ -86,12 +86,12 @@ Una sola zona para todo el sistema: `America/Costa_Rica` (UTC-6, sin horario de 
 - Se usa `Decimal` y **una sola regla de redondeo**, documentada.
 - Las tarifas por categoría y el porcentaje de recargo **no son constantes**: entran por `ConfiguracionTarifas`, con vigencia.
 - Al cerrar el mes, el `CierreMensual` **guarda una copia** de la tarifa, el recargo y los topes que usó.
-- 🔧 **Por fijar en el contrato:** el enunciado habla de un solo porcentaje de recargo, así que una hora que cumpla las dos condiciones (turno que empieza desde las 6 p. m. y fin de semana) se paga con **un solo recargo**, no acumulado. Confirmarlo al escribir el contrato.
+- **Decisión (contrato 3):** el enunciado habla de un solo porcentaje de recargo, así que una hora que cumpla las dos condiciones (turno que empieza desde las 6 p. m. y fin de semana) se paga con **un solo recargo**, no acumulado. Aprobado por el equipo el 27/11/2026 y fijado en `docs/contratos.md`.
 
-### 4.7 Tope semanal ✅ 🔧
+### 4.7 Tope semanal ✅
 - `TopeSemanalVigente` guarda versiones. Para una semana aplica la versión con mayor `aplica_desde_semana` menor o igual a esa semana; si hay empate, la de `registrado_en` más reciente. Se implementa dentro de `Asistente` (por ejemplo `asistente.tope_para(semana)`) y se prueba el caso de corrección.
-- 🔧 Fijar el detalle exacto en el contrato.
-- 🔧 **Horas trabajadas por encima del tope:** el enunciado dice que no se pagan, pero quedan registradas. Hay que definir cuáles horas son las no pagables cuando los marcajes superan el tope. Interpretación a confirmar: se pagan las primeras horas de la semana en orden cronológico hasta alcanzar el tope, y las restantes quedan registradas sin pagar y se informan al coordinador de soporte.
+- El detalle exacto quedó fijado en `docs/contratos.md`.
+- **Horas trabajadas por encima del tope:** el enunciado dice que no se pagan, pero quedan registradas. Interpretación aprobada por el equipo el 27/11/2026 para saber cuáles son las no pagables: se pagan las primeras horas de la semana en orden cronológico hasta alcanzar el tope, y las restantes quedan registradas sin pagar y se informan al coordinador de soporte.
 
 ### 4.8 Cierre mensual ✅
 - **Si el mes ya está cerrado:** no se recalcula; se usa el resultado guardado.
@@ -100,12 +100,12 @@ Una sola zona para todo el sistema: `America/Costa_Rica` (UTC-6, sin horario de 
 - Cada una se documenta como extensión del contrato y tiene su prueba.
 - **No se implementa** un sistema de entregas, recibos ni reintentos externos (el pago y la entrega están fuera de alcance).
 
-### 4.9 Marcajes incompletos al cerrar el mes ✅ 
+### 4.9 Marcajes incompletos al cerrar el mes ✅
 El enunciado no dice qué pasa si al cerrar el mes existe una **entrada sin salida**. Como un mes cerrado no se recalcula ni se corrige, se decide:
 - **El cierre se bloquea** y se devuelve la lista de asistentes con marcajes incompletos. No se guarda nada del cierre.
 - Se documenta como una **extensión del contrato** de "cerrar mes", con su prueba.
 - La corrección de esos marcajes (por parte del coordinador) se **diseña**, pero no se programa.
-- 🔧 **Por fijar en el contrato:** un turno que cruza el fin de mes (por ejemplo, del 31 al 1) y cómo se reparten sus horas entre los dos meses. Esto se relaciona con el punto 4.5.
+- **Decisión (contrato 3):** un turno o marcaje que cruza el fin de mes (por ejemplo, del 31 al 1) se divide por calendario: cada mes paga los minutos que caen dentro de él. Aprobado por el equipo el 27/11/2026.
 
 ### 4.10 Concurrencia ✅
 No se programa un gestor de bloqueos (un `RLock` solo protege dentro de un proceso y no sirve con varias copias del sistema). Se documenta en el **ADR** y en el **diseño de BD**:
@@ -185,7 +185,7 @@ El curso **permite** el uso de IA. Se acuerda lo siguiente:
 
 **Reparto del documento de diseño** (ADR, diseño de BD, UX/UI, trazabilidad, componentes, clases, comportamiento, patrones, etc.): _por asignar_.
 
-## 8. Supuestos adoptados 
+## 8. Supuestos adoptados
 
 El enunciado deja cuatro puntos sin definir. El equipo decidió no depender de una respuesta del profesor: adopta el supuesto indicado, lo documenta y, si el profesor indica otra cosa, aplica el cambio de la última columna.
 
@@ -219,3 +219,4 @@ El enunciado deja cuatro puntos sin definir. El equipo decidió no depender de u
 | 2026-11-23 | v1.1: reparto de reglas entre entidades y servicio de dominio (4.2); nuevo punto de marcajes incompletos al cerrar el mes (4.9); nota sobre la interpretación del límite del README (6); se renumeraron los puntos 4.10 y 4.11 |
 | 2026-11-25 | v1.2: nuevas secciones 6.1 (documentación en un solo conjunto, sin especificación técnica aparte) y 6.2 (uso de agentes de IA: estructura real del repositorio como referencia, un agente por caso de uso, reglas para el agente); funciones de aptitud primero (4.11); pendiente de definir las horas sobre el tope (4.7) |
 | 2026-11-27 | v1.3: las cuatro preguntas pendientes para el profesor pasan a ser supuestos adoptados (sección 8) y ya no dependen de una respuesta; se actualizaron las referencias en `docs/` y en un comentario de `cierres.py` |
+| 2026-11-27 | v1.4: el equipo aprobó las reglas que el enunciado no define (un solo recargo, tope semanal en orden cronológico, fin de mes por calendario, redondeo `ROUND_HALF_UP`, una reserva activa a la vez en lectura literal y rechazo de franjas en el pasado); `docs/contratos.md` y los ADR-004 y ADR-014 pasan a aceptados |

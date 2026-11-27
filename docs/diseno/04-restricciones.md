@@ -33,5 +33,5 @@
 - El directorio institucional ofrece un mecanismo estándar de autenticación: LDAP, SAML u OpenID Connect.
   El protocolo concreto queda abierto. El sistema lo aísla detrás de un puerto `DirectorioInstitucional`.
 - El celular del asistente tiene red en la puerta del laboratorio para marcar.
-- El formato del archivo para Becas está pendiente (pregunta 3 al profesor). El núcleo genera un CSV provisional.
-- Si se pide un `Dockerfile` (pregunta 2 al profesor), el README sigue funcionando sin Docker.
+- El formato del archivo para Becas no está definido (supuesto 3 de los acuerdos). El núcleo genera un CSV provisional.
+- Si se pide un `Dockerfile` (supuesto 2 de los acuerdos: no se pide), el README sigue funcionando sin Docker.
