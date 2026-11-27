@@ -9,9 +9,9 @@
 | **Versión** | 1.3 · 27 de noviembre de 2026 |
 | **Origen** | Revisión de `problemas-base-compulab.md` entre Daniel y sus compañeros, y revisión posterior de `revision_compulab_y_propuesta_agente.md` |
 
-**Confirmación del equipo:** ☐ Cristian Borbón · ☐ Mathias Viquez · ☐ Daniel Liao
+**Confirmación del equipo:** ☑ Cristian Borbón · ☑ Mathias Viquez · ☑ Daniel Liao
 
-**Leyenda de estado:** ✅ Acordado · ⏳ Supuesto adoptado; se cambia si el profesor indica otra cosa · 🔧 Detalle por fijar al escribir los contratos
+**Leyenda de estado:** Acordado · Supuesto adoptado; se cambia si el profesor indica otra cosa · Detalle por fijar al escribir los contratos
 
 ---
 
@@ -23,19 +23,19 @@ El núcleo ejecutable cubre **tres casos de uso de punta a punta**: asignar un t
 
 | Elemento | ¿Se programa? | Notas |
 |---|---|---|
-| Clases de dominio con invariantes | ✅ Sí | Atributos privados, invariantes en el constructor |
-| Los 3 casos de uso | ✅ Sí | Con adaptadores en memoria y `demo.py` |
-| Pruebas con dobles | ✅ Sí | Sin base de datos |
-| 2 funciones de aptitud | ✅ Sí | Corren dentro de `pytest` |
-| Pantallas | ✅ Sí | HTML, CSS y JavaScript con datos simulados |
-| README | ✅ Sí | Máximo 10 líneas |
-| Base de datos PostgreSQL 14 | 📐 Solo diseño | Diagrama y script `.sql`; no se conecta al código |
-| Despliegue en contenedores Linux | 📐 Solo diseño | Diagrama de despliegue y ADR. `Dockerfile` opcional (ver sección 8) |
-| Alta disponibilidad y rendimiento | 📐 Solo diseño | ADR: varias copias del sistema, réplica de la BD, procesos pesados aparte |
-| Concurrencia | 📐 Solo diseño | ADR y diseño de BD (ver sección 4.10) |
-| API REST | ❌ No | Fuera del alcance |
-| Procesos programados (liberar reservas, vencer ofertas, cierre el día 1) | 📐 Solo diseño | La **lógica** (por ejemplo, "reserva vencida a los 15 min") sí se programa y se prueba con reloj falso; el programador que la dispara no |
-| Autenticación y roles | 📐 Solo diseño | Directorio institucional como sistema externo |
+| Clases de dominio con invariantes | Sí | Atributos privados, invariantes en el constructor |
+| Los 3 casos de uso | Sí | Con adaptadores en memoria y `demo.py` |
+| Pruebas con dobles | Sí | Sin base de datos |
+| 2 funciones de aptitud | Sí | Corren dentro de `pytest` |
+| Pantallas | Sí | HTML, CSS y JavaScript con datos simulados |
+| README | Sí | Máximo 10 líneas |
+| Base de datos PostgreSQL 14 | Solo diseño | Diagrama y script `.sql`; no se conecta al código |
+| Despliegue en contenedores Linux | Solo diseño | Diagrama de despliegue y ADR. `Dockerfile` opcional (ver sección 8) |
+| Alta disponibilidad y rendimiento | Solo diseño | ADR: varias copias del sistema, réplica de la BD, procesos pesados aparte |
+| Concurrencia | Solo diseño | ADR y diseño de BD (ver sección 4.10) |
+| API REST | No | Fuera del alcance |
+| Procesos programados (liberar reservas, vencer ofertas, cierre el día 1) | Solo diseño | La **lógica** (por ejemplo, "reserva vencida a los 15 min") sí se programa y se prueba con reloj falso; el programador que la dispara no |
+| Autenticación y roles | Solo diseño | Directorio institucional como sistema externo |
 
 ## 3. Arquitectura y tecnología
 
@@ -78,7 +78,7 @@ Antes de programar, se escriben los 3 contratos en `docs/contratos.md`: actor, p
 ### 4.4 Zona horaria ✅
 Una sola zona para todo el sistema: `America/Costa_Rica` (UTC-6, sin horario de verano). El puerto `Reloj` devuelve siempre fechas en esa zona y todas las franjas se construyen en ella. Se anota en un ADR.
 
-### 4.5 Turnos que cruzan la medianoche ✅ ⏳
+### 4.5 Turnos que cruzan la medianoche ✅ 
 - **Se permiten** (el enunciado no los prohíbe). Se agrega una función que divide una franja por día (parecida a `dividir_por_semana`) y la verificación de disponibilidad revisa cada tramo.
 - Supuesto 4 (sección 8): el enunciado no fija un horario de cierre de los laboratorios, así que los turnos nocturnos se permiten. Si el profesor indica que cierran antes de la medianoche, esta parte se elimina.
 
@@ -100,7 +100,7 @@ Una sola zona para todo el sistema: `America/Costa_Rica` (UTC-6, sin horario de 
 - Cada una se documenta como extensión del contrato y tiene su prueba.
 - **No se implementa** un sistema de entregas, recibos ni reintentos externos (el pago y la entrega están fuera de alcance).
 
-### 4.9 Marcajes incompletos al cerrar el mes ✅ 🔧
+### 4.9 Marcajes incompletos al cerrar el mes ✅ 
 El enunciado no dice qué pasa si al cerrar el mes existe una **entrada sin salida**. Como un mes cerrado no se recalcula ni se corrige, se decide:
 - **El cierre se bloquea** y se devuelve la lista de asistentes con marcajes incompletos. No se guarda nada del cierre.
 - Se documenta como una **extensión del contrato** de "cerrar mes", con su prueba.
@@ -185,7 +185,7 @@ El curso **permite** el uso de IA. Se acuerda lo siguiente:
 
 **Reparto del documento de diseño** (ADR, diseño de BD, UX/UI, trazabilidad, componentes, clases, comportamiento, patrones, etc.): _por asignar_.
 
-## 8. Supuestos adoptados ⏳
+## 8. Supuestos adoptados 
 
 El enunciado deja cuatro puntos sin definir. El equipo decidió no depender de una respuesta del profesor: adopta el supuesto indicado, lo documenta y, si el profesor indica otra cosa, aplica el cambio de la última columna.
 
