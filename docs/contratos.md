@@ -1,12 +1,13 @@
 # Contratos de los tres casos de uso
 
-Parte del documento de diseño (acuerdos v1.2, §4.1 y §6.1). Cada prueba lleva en su nombre el
+Parte del documento de diseño (acuerdos, §4.1 y §6.1). Cada prueba lleva en su nombre el
 código que cubre (`test_asignar_turno_pc1_...`, `test_reservar_maquina_e3_...`,
 `test_cerrar_mes_pc2_...`).
 
-**Estado:** borrador redactado el 25/11/2026 a pedido del equipo, pendiente de revisión. Los
-puntos marcados con **[Propuesta]** dependen de decisiones aún abiertas en los acuerdos v1.2 o de
-preguntas al profesor; si cambian, se actualiza este documento antes que el código.
+**Estado:** aprobado por el equipo el 27/11/2026. El enunciado no define seis reglas (reserva
+activa a la vez, franja en el pasado, atribución al mes, tope semanal, recargo y redondeo); el
+equipo las interpretó y las aprobó, y cada una se indica en su lugar. Si alguna cambia, se
+actualiza este documento antes que el código.
 
 Convenciones comunes:
 
@@ -84,8 +85,8 @@ No se persiste nada antes de completar todas las validaciones.
 
 **Notas**
 
-- Los turnos que cruzan la medianoche se permiten mientras siga abierta la pregunta 4 al profesor
-  (acuerdos v1.2, §4.5).
+- Los turnos que cruzan la medianoche se permiten según el supuesto 4 de los acuerdos (§4.5 y §8):
+  el enunciado no fija un horario de cierre de los laboratorios.
 - La concurrencia (dos coordinadores asignando a la vez) se resuelve en la base de datos con
   restricciones de exclusión y bloqueo de la fila del asistente (§4.10); no se programa.
 
@@ -111,9 +112,9 @@ No se persiste nada antes de completar todas las validaciones.
   los 15 minutos ya no es vigente y la máquina queda disponible. La lógica se evalúa con el `Reloj`
   inyectado; el proceso programado que la dispara no se implementa.
 - **Una reserva activa a la vez:** literal del enunciado. El estudiante no puede tener otra reserva
-  vigente en el momento de reservar, aunque sea en otra franja. **[Propuesta]** La guía de
-  implementación menciona «otra activa que se solape temporalmente»; se sigue la lectura literal
-  del enunciado.
+  vigente en el momento de reservar, aunque sea en otra franja. La guía de
+  implementación mencionaba «otra activa que se solape temporalmente»; el equipo aprobó la
+  lectura literal del enunciado.
 - **Horas de la semana:** suma de la duración de las reservas del estudiante que no están vencidas
   ni canceladas, repartida por semana calendario (lunes a domingo).
 
@@ -153,7 +154,7 @@ No se persiste nada antes de completar todas las validaciones.
 | Código | Condición (paso) | Resultado |
 |---|---|---|
 | **E1** | La franja es inválida (2) | `FranjaInvalida` |
-| **E2** | La franja ya empezó o está en el pasado (3) | `FranjaEnElPasado` **[Propuesta]** |
+| **E2** | La franja ya empezó o está en el pasado (3) | `FranjaEnElPasado` |
 | **E3** | La franja dura más de dos horas (4) | `DuracionMaximaExcedida` |
 | **E4** | La máquina no existe (5) | `MaquinaNoEncontrada` |
 | **E5** | La máquina está fuera de servicio (5) | `MaquinaFueraDeServicio` |
@@ -184,21 +185,21 @@ No se persiste nada antes de completar todas las validaciones.
 **Reglas de cálculo**
 
 - **Fuente:** solo las marcas reales de entrada y salida (`Marcaje`), no el horario planificado.
-- **Atribución al mes [Propuesta, acuerdos §4.9]:** un marcaje que cruza el fin de mes se divide
+- **Atribución al mes (acuerdos §4.9):** un marcaje que cruza el fin de mes se divide
   por calendario; cada mes paga los minutos que caen dentro de él.
-- **Tope semanal [Propuesta, acuerdos §4.7]:** por semana calendario, los minutos trabajados se
+- **Tope semanal (acuerdos §4.7):** por semana calendario, los minutos trabajados se
   ordenan cronológicamente. Se pagan los primeros hasta el tope vigente de esa semana
   (`Asistente.tope_para`); los restantes quedan registrados como **no pagables**. Las semanas que
   empiezan en el mes anterior consideran los minutos ya trabajados en ese mes. El orden
   cronológico garantiza que cerrar un mes nunca depende del mes siguiente.
 - **Tarifa:** la de la categoría del asistente, tomada de `ConfiguracionTarifas.vigentes_en(fecha)`
   para la fecha de cada minuto trabajado.
-- **Recargo [Propuesta, acuerdos §4.6]:** un minuto lleva recargo si su marcaje pertenece a un turno
+- **Recargo (acuerdos §4.6):** un minuto lleva recargo si su marcaje pertenece a un turno
   que empieza a las 18:00 o después, **o** si el minuto cae en sábado o domingo. Si cumple ambas
   condiciones, se aplica **un solo** recargo, sin acumular. Granularidad: minuto.
 - **Monto:** `Σ minutos pagables × tarifa_por_hora / 60 × (1 + porcentaje_recargo si aplica)`,
   calculado con `Decimal` sin redondeos intermedios.
-- **Redondeo [Propuesta]:** solo al final, por asistente, a 2 decimales con `ROUND_HALF_UP`.
+- **Redondeo:** solo al final, por asistente, a 2 decimales con `ROUND_HALF_UP`.
 - **Instantánea:** el cierre guarda las tarifas, el recargo y los topes que usó.
 
 **Precondiciones**
@@ -251,7 +252,7 @@ No se persiste nada antes de completar todas las validaciones.
 
 **Pendientes**
 
-- **Formato del archivo:** depende de la pregunta 3 al profesor (si Becas y Planilla son el mismo
+- **Formato del archivo:** depende del supuesto 3 de los acuerdos (Becas y Planilla son el mismo
   destino). `GeneradorArchivoBecas` aísla el formato; el adaptador del núcleo genera un archivo
   provisional en memoria y **no** se declara como formato institucional.
 - Un mes cerrado no se corrige: los errores se arreglan fuera del sistema y se deja constancia (se

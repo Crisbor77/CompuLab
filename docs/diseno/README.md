@@ -4,8 +4,8 @@ Entregable A del proyecto (ver `docs/enunciado.md`). Cada sección vive en su pr
 para que el equipo pueda repartirlas y revisarlas por separado. El material técnico que ya
 existe no se duplica: estas secciones lo enlazan.
 
-**Estado:** borrador del 25 de noviembre de 2026 para revisión del equipo. Las secciones 12 y
-13 son plantillas que completa cada integrante.
+**Estado:** actualizado el 27 de noviembre de 2026. Los contratos y las decisiones (ADR) fueron
+aprobados por el equipo. Las secciones 12 y 13 son plantillas que completa cada integrante.
 
 | # | Sección | Archivo |
 |---|---|---|
@@ -33,4 +33,5 @@ Los diagramas usan Mermaid, que GitHub muestra directamente.
 - **CU-nn:** casos de uso (sección 2). Los tres que se programan son CU-05, CU-12 y CU-16.
 - **PCn / En:** poscondiciones y extensiones de los contratos (`docs/contratos.md`).
 - **ADR-nnn:** decisiones de arquitectura (sección 6).
-- **[Propuesta]:** decisión que el equipo o el profesor todavía debe confirmar.
+- **Supuesto:** decisión sobre un punto que el enunciado no define; el equipo la adoptó y se cambia
+  si el profesor indica otra cosa (sección 8 de los acuerdos).

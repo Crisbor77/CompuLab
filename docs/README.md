@@ -32,5 +32,6 @@ presentación se acuerdan de forma conjunta.
 
 ## Pendiente
 
-Las 15 secciones de `diseno/` están en borrador para revisión del equipo. La
-evaluación grupal (12) y las bitácoras (13) son plantillas que completa cada integrante.
+Las reglas de `contratos.md` y las decisiones de la sección 6 (ADR) fueron aprobadas por el
+equipo el 27/11/2026. La evaluación grupal (12) y las bitácoras (13) son plantillas que
+completa cada integrante.
