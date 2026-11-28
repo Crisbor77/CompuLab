@@ -5,11 +5,16 @@
 
 ## 12.1 Integrantes y reparto
 
+Las fases compartidas (acuerdos, contratos, entidades, puertos y adaptadores en memoria) se hicieron entre
+los tres. Después, cada integrante tomó un caso de uso con sus pruebas y una parte del documento de
+diseño, y todo se integró por Pull Request con revisión cruzada (acuerdos v1.2, §6 y §7).
+
 | Integrante | Responsabilidades principales | Secciones del documento | Partes del código |
 |---|---|---|---|
-| Cristian Borbón | | | |
-| Mathias Viquez | | | |
-| Daniel Liao | | | |
+| Cristian Borbón | Responsable del caso de uso **Reservar máquina**, incluida la regla de vencimiento a los 15 minutos con reloj inyectado. Diseño e implementación de las pantallas y su justificación UX/UI. Revisión cruzada de los PR de cierre de mes. | 2 Casos de uso, 9 Comportamiento, 14 UX/UI | `domain/entidades/reserva.py`, `domain/servicios/reservas_maquinas.py`, `application/casos_de_uso/reservar_maquina.py`, adaptadores de máquinas, reservas, apertura y reloj, `presentation/`, `tests/application/test_reservar_maquina.py`, `tests/domain/test_reserva.py` |
+| Mathias Viquez | Responsable del caso de uso **Asignar turno** y de las entidades compartidas (`Asistente`, `Turno`, `Laboratorio`, `Maquina`, `Marcaje`). Redacción de los contratos de los tres casos de uso. Integración final: `demo.py`, verificación en un entorno limpio y trazabilidad entre contratos y pruebas. | 1 Requerimientos, 3 Atributos de calidad, 4 Restricciones, 11 Trazabilidad | `domain/entidades/` (compartidas), `domain/servicios/asignacion_turnos.py`, `domain/puertos/comunes.py`, `application/casos_de_uso/asignar_turno.py`, `demo.py`, `docs/contratos.md`, `docs/modelo-de-dominio.md`, `tests/application/test_asignar_turno.py`, `tests/domain/` (entidades compartidas) |
+| Daniel Liao | Funciones de aptitud, implementadas primero, en un PR aparte (acuerdos §4.11). Responsable del caso de uso **Cerrar mes**, con el cálculo en `Decimal`, la instantánea de tarifas y topes, y el archivo para Becas. Diseño de la base de datos en PostgreSQL 14 y su validación. | 5 Arquitectura, 6 ADR, 7 Componentes, 8 Clases, 10 Patrones, 15 Base de datos | `tests/arquitectura/`, `domain/entidades/cierre_mensual.py`, `domain/servicios/cierre_mensual.py`, `domain/objetos_de_valor/tarifas_vigentes.py`, `application/casos_de_uso/cerrar_mes.py`, adaptadores de marcajes, tarifas, cierres y notificador, `docs/puertos.md`, `docs/bd/`, `tests/application/test_cerrar_mes.py` |
+| Los tres | Acuerdos y preguntas al profesor, revisión de contratos, entidades, puertos y adaptadores compartidos, revisión cruzada de cada PR. | 12 Evaluación grupal (cada uno, su bitácora en la 13) | Revisión de todo el repositorio |
 
 ## 12.2 Qué funcionó
 
