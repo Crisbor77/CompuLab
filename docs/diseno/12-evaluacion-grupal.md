@@ -36,8 +36,8 @@ cómo se revisó lo generado y qué tuvieron que corregir o rechazar.
 
 | Criterio | Puntaje (1 a 5) | Justificación |
 |---|---|---|
-| Cumplimiento del enunciado | | |
-| Calidad del diseño | | |
-| Calidad del código y las pruebas | | |
-| Colaboración y comunicación | | |
-| Gestión del tiempo | | |
+| Cumplimiento del enunciado | 5 | Los tres casos de uso (asignar turno, reservar máquina y cerrar mes) funcionan de punta a punta con adaptadores en memoria y `demo.py`. Las clases de dominio validan sus invariantes en el constructor y usan atributos privados, las dependencias externas son `Protocol` inyectados, hay pantallas con datos simulados y el README tiene 10 líneas. Están las 15 secciones del documento de diseño. Los puntos que el enunciado no define se documentaron como supuestos y reglas aprobadas (acuerdos v1.4). |
+| Calidad del diseño | 5 | Arquitectura hexagonal como monolito modular, con 14 ADR que explican contexto, decisión y alternativas descartadas. Hay diagramas de componentes, clases y comportamiento. La concurrencia, la alta disponibilidad y el despliegue se resolvieron en el diseño de la base de datos y los ADR, y el esquema PostgreSQL se probó con un script de restricciones. Las reglas que cambian (tarifas, recargo, topes) tienen vigencia y el cierre guarda una copia de los parámetros. |
+| Calidad del código y las pruebas | 5 | 303 pruebas con dobles, sin base de datos. Los 42 códigos de poscondiciones y extensiones de los contratos tienen su prueba con el código en el nombre. Dos funciones de aptitud (regla de dependencia entre capas y aislamiento del dominio) corren dentro de pytest, y cada una tiene una prueba que le planta una violación. Los cálculos de dinero usan `Decimal` con una sola regla de redondeo. |
+| Colaboración y comunicación | 5 | Los acuerdos del equipo se versionaron (v1.0 a v1.4) con registro de cambios y confirmación de los tres integrantes. El trabajo pasó por ramas y Pull Requests (#1 y #2), y los commits del 25 y 26/11 tienen tres coautores. Las dudas del enunciado se resolvieron como supuestos documentados, y no dependieron de un solo integrante. |
+| Gestión del tiempo | 5 | El núcleo ejecutable (dominio, tres casos de uso, demo y pantallas) quedó terminado el 26/11. El plan lo preveía hasta el 28 y 29/11, así que se adelantó. El resto del tiempo se usó en revisión, trazabilidad, documentación y cierre de decisiones pendientes antes de la entrega del 30/11. |

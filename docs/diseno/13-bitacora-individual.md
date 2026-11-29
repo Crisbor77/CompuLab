@@ -22,7 +22,14 @@
 
 | Fecha | Actividad | Horas | Resultado | Uso de IA |
 |---|---|---|---|---|
-| | | | | |
+| 23/11 | Pasé el enunciado a Markdown y preparé un documento con los 9 problemas de la base del proyecto y una propuesta para cada uno, para que lo revisara el equipo | 1,5 (aprox.) | `docs/enunciado.md` y el documento de problemas y propuestas | Claude (chat) ordenó el enunciado y redactó el borrador del documento. Yo lo revisé y lo compartí con el equipo |
+| 23/11 | Ordené la base del repositorio: moví el enunciado a `docs/` y dejé un README corto de 10 líneas. Abrí el Pull Request #1 | 1 (aprox.) | README de 10 líneas que funciona en un entorno limpio; PR #1 integrado a `main` | Claude (chat) me guió con los comandos de Git y probó el README en un entorno limpio |
+| 23–25/11 | Escribí los acuerdos del equipo (versiones 1.0 a 1.2) con lo que decidimos y las observaciones de los compañeros: reparto de reglas, marcajes incompletos, reglas para usar IA y plan de trabajo | 2,5 (aprox.) | `acuerdos-compulab.md` v1.2 | Claude (chat) redactó cada versión según lo que yo le indiqué. Yo decidí qué observaciones incluir y cuáles no |
+| 25–26/11 | Seguí la implementación que el equipo hizo con agentes de IA. Revisé los hallazgos de la primera etapa de un compañero (zona horaria en Windows, turnos nocturnos, recargo y marcajes) y di el visto bueno para continuar | 2 (aprox.) | La implementación siguió por etapas. Las decisiones de zona horaria y turnos nocturnos quedaron en los ADR-003 y ADR-010 | Claude (chat) analizó los hallazgos y me recomendó qué hacer. El código lo generó el agente de IA de un compañero |
+| 26–27/11 | Revisé el repositorio completo: pruebas, demo, funciones de aptitud, relación entre contratos y pruebas, base de datos y pantallas. Armé la lista de pendientes | 2 (aprox.) | Lista de pendientes: secciones 12 y 13, confirmar reglas, supuestos y subir los acuerdos | Claude (chat) hizo las revisiones técnicas y me explicó los resultados |
+| 27/11 | Pasé las 4 preguntas al profesor a supuestos (v1.3) y aprobamos las reglas de pago y reserva (v1.4). Actualicé contratos, ADR, READMEs y comentarios | 1,5 (aprox.) | Commits `f4f73e7`, `c11ffa4` y `c1ee8f7`. Ya no quedan reglas por confirmar. Las 303 pruebas pasan en Windows | Claude (chat) revisó el repo y redactó los cambios de texto. Yo copié los archivos, corrí pytest y revisé los cambios |
+| 28/11 | Pull Request #2 con los cambios de los acuerdos v1.3 y v1.4 | 0,5 (aprox.) | PR #2 integrado a `main` (`963bb9c`) | Ninguno en este paso |
+| 29/11 | Escribí mi bitácora y la evaluación grupal, y repasé el código de los tres casos de uso para poder explicarlo | 1,5 (aprox.) | Secciones 12 y 13 completas | Claude (chat) me ayudó a ordenar el registro con el historial de commits. Yo revisé el contenido |
 
 ## Mathias Viquez
 
