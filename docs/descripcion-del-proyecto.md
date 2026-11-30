@@ -26,15 +26,16 @@ Hoy todo se gestiona de forma manual (hojas de cálculo, correo y mensajería), 
 
 ## 🚦 Estado del proyecto
 
-> **Fase actual: núcleo ejecutable.** Los tres casos de uso exigidos (asignar turno, reservar máquina y cerrar mes) están implementados con adaptadores en memoria; el resto del sistema se diseña, pero no se programa.
+> **Fase actual: lista para la entrega.** Los tres casos de uso exigidos (asignar turno, reservar máquina y cerrar mes) están implementados con adaptadores en memoria y el documento de diseño está completo; el resto del sistema se diseña, pero no se programa.
 
 | Elemento | Estado |
 |---|---|
 | Enunciado y alcance definidos | ✅ Completado |
 | Repositorio y README | ✅ Creado |
-| Contratos, modelo de dominio y puertos (`docs/`) | ✅ Borrador para revisión del equipo |
+| Contratos, modelo de dominio y puertos (`docs/`) | ✅ Aprobados por el equipo (27/11/2026) |
 | Núcleo ejecutable, pruebas y funciones de aptitud | ✅ Implementado |
 | Pantallas con datos simulados (`presentation/`) | ✅ Implementado |
+| Documento de diseño (`docs/diseno/`) y base de datos (`docs/bd/`) | ✅ Completo |
 
 ## ✨ Funcionalidades previstas
 
@@ -80,7 +81,7 @@ CompuLab/
 
 | # | Entregable | Estado |
 |---|---|---|
-| A | **Documento de diseño**: requerimientos, casos de uso, atributos de calidad, arquitectura, ADR, componentes, clases, comportamiento, patrones, trazabilidad, evaluación grupal, bitácora, UX/UI y diseño de BD | 🟡 En progreso: contratos, modelo de dominio y puertos en `docs/` |
+| A | **Documento de diseño**: requerimientos, casos de uso, atributos de calidad, arquitectura, ADR, componentes, clases, comportamiento, patrones, trazabilidad, evaluación grupal, bitácora, UX/UI y diseño de BD | ✅ Completo en `docs/diseno/` |
 | B | **Núcleo ejecutable**: pantallas, 3 casos de uso de punta a punta, clases de dominio, dependencias inyectadas, pruebas y funciones de aptitud | ✅ Implementado |
 
 <details>
@@ -96,9 +97,9 @@ CompuLab/
 
 | Integrante | Rol | Contacto |
 |---|---|---|
-| Cristian Borbón | Por definir | [@Crisbor77](https://github.com/Crisbor77) |
-| Mathias Viquez | Por definir | — |
-| Daniel Liao | Por definir | — |
+| Cristian Borbón | Reservar máquina, pantallas y UX/UI | [@Crisbor77](https://github.com/Crisbor77) |
+| Mathias Viquez | Asignar turno, entidades compartidas, contratos e integración | — |
+| Daniel Liao | Cerrar mes, funciones de aptitud y base de datos | — |
 
 ---
 

@@ -250,7 +250,7 @@ No se persiste nada antes de completar todas las validaciones.
 | **E5** | No hay tarifas vigentes para alguna fecha con minutos trabajados (6) | `SinTarifaVigente`; no se guarda nada |
 | **E6** | Falla la generación del archivo (10) | El cierre sigue guardado; se informa `FalloGeneracionArchivo`. Al volver a solicitar el cierre se aplica E2: se genera el archivo sin recalcular |
 
-**Pendientes**
+**Notas**
 
 - **Formato del archivo:** depende del supuesto 3 de los acuerdos (Becas y Planilla son el mismo
   destino). `GeneradorArchivoBecas` aísla el formato; el adaptador del núcleo genera un archivo

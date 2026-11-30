@@ -64,7 +64,7 @@ flowchart LR
 | `RepositorioMarcajesEnMemoria` | `RepositorioMarcajes` | Repositorio PostgreSQL |
 | `ConfiguracionTarifasEnMemoria` | `ConfiguracionTarifas` | Tabla de versiones de tarifas |
 | `RepositorioCierresEnMemoria` | `RepositorioCierres` | Tablas de cierre con restricción única por periodo |
-| `GeneradorArchivoBecasEnMemoria` | `GeneradorArchivoBecas` | Generador con el formato oficial de Becas (pendiente) |
+| `GeneradorArchivoBecasEnMemoria` | `GeneradorArchivoBecas` | Generador con el formato oficial de Becas, cuando se defina (supuesto 3) |
 | `RelojFalso` / `RelojSistema` | `Reloj` | `RelojSistema` |
 | `NotificadorEnMemoria` | `Notificador` | Correo institucional (SMTP del TEC) |
 

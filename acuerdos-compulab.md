@@ -6,7 +6,7 @@
 |---|---|
 | **Proyecto** | CompuLab · curso Diseño de Software |
 | **Entrega** | Lunes 30 de noviembre de 2026 |
-| **Versión** | 1.4 · 27 de noviembre de 2026 |
+| **Versión** | 1.5 · 29 de noviembre de 2026 |
 | **Origen** | Revisión de `problemas-base-compulab.md` entre Daniel y sus compañeros, y revisión posterior de `revision_compulab_y_propuesta_agente.md` |
 
 **Confirmación del equipo:** ☑ Cristian Borbón · ☑ Mathias Viquez · ☑ Daniel Liao
@@ -118,7 +118,7 @@ Dos verificaciones dentro de `pytest` que **fallan el build**, hechas **desde el
 1. Las capas respetan la regla de dependencia.
 2. `domain` no usa red, archivos ni reloj real (`requests`, `open`, `datetime.now`, `date.today`).
 
-Cada verificador recibe una carpeta, y su prueba crea una carpeta temporal con una violación a propósito y exige que sea detectada. **Responsable propuesto:** Daniel, en un PR aparte. Son lo primero que queda funcionando, antes de que cualquier integrante o agente de IA escriba código de dominio (ver sección 6.2).
+Cada verificador recibe una carpeta, y su prueba crea una carpeta temporal con una violación a propósito y exige que sea detectada. **Responsable:** Daniel, en un PR aparte. Son lo primero que queda funcionando, antes de que cualquier integrante o agente de IA escriba código de dominio (ver sección 6.2).
 
 ## 5. Pruebas
 
@@ -132,7 +132,7 @@ Cada verificador recibe una carpeta, y su prueba crea una carpeta temporal con u
 |---|---|
 | Cada cambio va en una **rama** y se integra con **Pull Request**; no se hace merge sin que lo revise al menos otra persona | ✅ |
 | Commits pequeños, uno por tema | ✅ |
-| README principal de **10 líneas en total** (descripción breve, instalar y correr pruebas), verificado en un entorno limpio. El README anterior quedó completo en `docs/descripcion-del-proyecto.md`. El enunciado se puede leer como que el límite aplica solo a las instrucciones de instalación y pruebas, pero se mantiene el README corto porque cumple con ambas lecturas | ✅ (PR de "ordenar base" abierto) |
+| README principal de **10 líneas en total** (descripción breve, instalar y correr pruebas), verificado en un entorno limpio. El README anterior quedó completo en `docs/descripcion-del-proyecto.md`. El enunciado se puede leer como que el límite aplica solo a las instrucciones de instalación y pruebas, pero se mantiene el README corto porque cumple con ambas lecturas | ✅ (PR #1 de "ordenar base" integrado) |
 | Los saltos de línea (Windows/Linux) no se arreglan por ahora: es un detalle menor | ✅ |
 
 ### 6.1 Documentación: un solo conjunto ✅
@@ -170,8 +170,8 @@ El curso **permite** el uso de IA. Se acuerda lo siguiente:
 |---|---|---|
 | **Lun 23** | Acuerdos, supuestos (sección 8), PR de ordenar base | Todos |
 | **Mar 24** | Contratos, entidades compartidas, puertos y adaptadores en memoria | Los tres juntos |
-| **Mar 24 →** | Funciones de aptitud, en paralelo | Daniel (propuesto) |
-| **Mié 25 – Vie 27** | Un caso de uso por persona, con sus pruebas y adaptadores (con apoyo de agente según 6.2). Secciones del documento de diseño en paralelo | Por asignar |
+| **Mar 24 →** | Funciones de aptitud, en paralelo | Daniel |
+| **Mié 25 – Vie 27** | Un caso de uso por persona, con sus pruebas y adaptadores (con apoyo de agente según 6.2). Secciones del documento de diseño en paralelo | Cada uno, según el reparto de abajo |
 | **Sáb 28 – Dom 29** | `demo.py`, pantallas, trazabilidad, integración | Todos |
 | **Lun 30** | README final verificado, revisión cruzada y entrega | Todos |
 
@@ -179,11 +179,18 @@ El curso **permite** el uso de IA. Se acuerda lo siguiente:
 
 | Caso de uso | Responsable |
 |---|---|
-| Asignar turno | _por asignar_ |
-| Reservar máquina | _por asignar_ |
-| Cerrar mes | _por asignar_ |
+| Asignar turno | Mathias Viquez |
+| Reservar máquina | Cristian Borbón (también las pantallas) |
+| Cerrar mes | Daniel Liao (también el diseño de la base de datos) |
 
-**Reparto del documento de diseño** (ADR, diseño de BD, UX/UI, trazabilidad, componentes, clases, comportamiento, patrones, etc.): _por asignar_.
+**Reparto del documento de diseño** (detalle en `docs/diseno/12-evaluacion-grupal.md`):
+
+| Integrante | Secciones |
+|---|---|
+| Mathias Viquez | 1 Requerimientos, 3 Atributos de calidad, 4 Restricciones, 11 Trazabilidad |
+| Cristian Borbón | 2 Casos de uso, 9 Comportamiento, 14 UX/UI |
+| Daniel Liao | 5 Arquitectura, 6 ADR, 7 Componentes, 8 Clases, 10 Patrones, 15 Base de datos |
+| Los tres | 12 Evaluación grupal; cada uno, su bitácora en la 13 |
 
 ## 8. Supuestos adoptados
 
@@ -201,13 +208,16 @@ El enunciado deja cuatro puntos sin definir. El equipo decidió no depender de u
 **A · Documento de diseño:** requerimientos, contexto y alcance · casos de uso · atributos de calidad · restricciones tecnológicas · arquitectura · decisiones ADR · componentes · clases · comportamiento · patrones · trazabilidad · evaluación grupal · bitácora individual · justificación de diseño UX/UI · diseño de BD.
 
 **B · Núcleo ejecutable:**
-- [ ] Pantallas (front end con aspectos de UX/UI, sin conexión a la BD)
-- [ ] 3 casos de uso de punta a punta (asignar turno, reservar máquina, cerrar mes con archivo para Becas)
-- [ ] Clases de dominio con invariantes en el constructor y atributos privados, sin modelo anémico
-- [ ] Dependencias externas como `Protocol` inyectadas; sin red, archivos ni reloj reales en el dominio
-- [ ] Pruebas: una por poscondición de los 3 contratos y una por extensión, con dobles de prueba
-- [ ] 2 funciones de aptitud que fallen el build, cada una con su prueba de violación plantada
-- [ ] README de máximo 10 líneas que funcione
+- [x] Pantallas (front end con aspectos de UX/UI, sin conexión a la BD)
+- [x] 3 casos de uso de punta a punta (asignar turno, reservar máquina, cerrar mes con archivo para Becas)
+- [x] Clases de dominio con invariantes en el constructor y atributos privados, sin modelo anémico
+- [x] Dependencias externas como `Protocol` inyectadas; sin red, archivos ni reloj reales en el dominio
+- [x] Pruebas: una por poscondición de los 3 contratos y una por extensión, con dobles de prueba
+- [x] 2 funciones de aptitud que fallen el build, cada una con su prueba de violación plantada
+- [x] README de máximo 10 líneas que funcione
+
+**Estado del entregable A:** las 15 secciones están completas en `docs/diseno/`, con el script de base de
+datos en `docs/bd/`.
 
 ---
 
@@ -220,3 +230,4 @@ El enunciado deja cuatro puntos sin definir. El equipo decidió no depender de u
 | 2026-11-25 | v1.2: nuevas secciones 6.1 (documentación en un solo conjunto, sin especificación técnica aparte) y 6.2 (uso de agentes de IA: estructura real del repositorio como referencia, un agente por caso de uso, reglas para el agente); funciones de aptitud primero (4.11); pendiente de definir las horas sobre el tope (4.7) |
 | 2026-11-27 | v1.3: las cuatro preguntas pendientes para el profesor pasan a ser supuestos adoptados (sección 8) y ya no dependen de una respuesta; se actualizaron las referencias en `docs/` y en un comentario de `cierres.py` |
 | 2026-11-27 | v1.4: el equipo aprobó las reglas que el enunciado no define (un solo recargo, tope semanal en orden cronológico, fin de mes por calendario, redondeo `ROUND_HALF_UP`, una reserva activa a la vez en lectura literal y rechazo de franjas en el pasado); `docs/contratos.md` y los ADR-004 y ADR-014 pasan a aceptados |
+| 2026-11-29 | v1.5: se registra el reparto de casos de uso y del documento de diseño (sección 7), Daniel queda como responsable de las funciones de aptitud, el PR #1 figura como integrado y se marca completa la lista de verificación (sección 9) |
