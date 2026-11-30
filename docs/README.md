@@ -23,15 +23,16 @@ Este directorio reúne el documento de diseño y sus diagramas.
 La dependencia se dirige hacia el dominio y la verifican las funciones de aptitud de
 `tests/arquitectura/`. No hay API REST ni adaptadores reales de PostgreSQL.
 
-## Reparto sugerido
+## Reparto
 
-Cada integrante puede responsabilizarse de un flujo vertical: asignación de
-turnos, reserva de máquinas o cierre mensual, incluyendo sus entidades, puertos,
-caso de uso, adaptador en memoria y pruebas. Las entidades compartidas y la
-presentación se acuerdan de forma conjunta.
+Cada integrante se responsabilizó de un flujo vertical, con sus entidades, puertos, caso de
+uso, adaptadores en memoria y pruebas: Mathias Viquez (asignar turno), Cristian Borbón
+(reservar máquina y pantallas) y Daniel Liao (cerrar mes, funciones de aptitud y base de
+datos). Las entidades compartidas se definieron entre los tres. El detalle está en
+`diseno/12-evaluacion-grupal.md`.
 
-## Pendiente
+## Estado
 
 Las reglas de `contratos.md` y las decisiones de la sección 6 (ADR) fueron aprobadas por el
-equipo el 27/11/2026. La evaluación grupal (12) y las bitácoras (13) son plantillas que
-completa cada integrante.
+equipo el 27/11/2026. Las 15 secciones del documento de diseño están completas, incluidas la
+evaluación grupal (12) y la bitácora de cada integrante (13).

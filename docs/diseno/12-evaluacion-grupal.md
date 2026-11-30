@@ -1,13 +1,10 @@
 # 12. Evaluación grupal
 
-> **Plantilla para completar por el equipo.** Esta sección refleja la experiencia del grupo y no se
-> puede redactar por ustedes. Las preguntas guían la reflexión.
-
 ## 12.1 Integrantes y reparto
 
 Las fases compartidas (acuerdos, contratos, entidades, puertos y adaptadores en memoria) se hicieron entre
 los tres. Después, cada integrante tomó un caso de uso con sus pruebas y una parte del documento de
-diseño, y todo se integró por Pull Request con revisión cruzada (acuerdos v1.2, §6 y §7).
+diseño, y todo se integró por Pull Request con revisión cruzada (acuerdos, §6 y §7).
 
 | Integrante | Responsabilidades principales | Secciones del documento | Partes del código |
 |---|---|---|---|
@@ -18,26 +15,118 @@ diseño, y todo se integró por Pull Request con revisión cruzada (acuerdos v1.
 
 ## 12.2 Qué funcionó
 
-- ¿Qué decisiones tempranas ahorraron trabajo? (Por ejemplo: contratos antes del código, funciones
-  de aptitud primero, acuerdos escritos.)
-- ¿Qué práctica de trabajo en equipo mantendrían? (Ramas y Pull Requests, revisión cruzada.)
+**Decisiones tempranas que ahorraron trabajo**
+
+- **Escribir los acuerdos el primer día.** El documento `acuerdos-compulab.md` fijó el alcance, la
+  arquitectura y las reglas de trabajo antes de programar. Cuando surgía una duda, la respuesta ya
+  estaba escrita o quedaba registrada como pregunta para el profesor. Así evitamos discutir dos veces
+  lo mismo.
+- **Contratos antes del código.** Con las poscondiciones y extensiones numeradas en `docs/contratos.md`,
+  cada integrante sabía exactamente qué tenía que cumplir su caso de uso. Las pruebas salieron casi
+  directamente de los contratos (`test_<caso>_pc1_…`), y al final pudimos comprobar con un script que
+  los 42 códigos tenían prueba.
+- **Funciones de aptitud primero.** Daniel dejó funcionando la regla de dependencia entre capas y el
+  aislamiento del dominio antes de que escribiéramos código de dominio. Desde ese momento, cualquier
+  import hacia la capa equivocada o un `datetime.now()` dentro del dominio hacía fallar las pruebas en
+  el momento, en lugar de descubrirse en la revisión.
+- **Fase compartida antes de repartir.** Definir entre los tres las entidades, los puertos y los
+  adaptadores en memoria nos permitió trabajar en paralelo sin bloquearnos. Por ejemplo, Cristian
+  probó «reservar máquina» cargando turnos directamente en el adaptador, sin esperar a que «asignar
+  turno» estuviera terminado.
+- **Pruebas sin base de datos.** Con adaptadores en memoria y un reloj falso, la suite completa corre
+  en menos de un segundo. Las reglas que dependen del tiempo, como los 15 minutos de la reserva o el
+  mes cerrado, se probaron sin esperar ni manipular el reloj del sistema.
+
+**Prácticas de trabajo en equipo que mantendríamos**
+
+- **Una rama por cambio y Pull Request con revisión cruzada.** Cada caso de uso lo revisó alguien que no
+  lo había escrito. La revisión encontró detalles que el autor no veía, como guardar un dato antes de
+  terminar todas las validaciones.
+- **Commits pequeños, uno por tema.** El historial cuenta el proyecto por etapas, y es fácil ubicar
+  cuándo entró cada regla.
+- **Un responsable por caso de uso con apoyo de los otros dos.** Cada integrante pudo profundizar en su
+  parte y, a la vez, conocer las demás por las revisiones.
+- **Reglas explícitas para el uso de IA.** Definir de antemano qué podía hacer el agente y qué no
+  (no inventar reglas, no tocar los objetos de valor, informar qué archivos cambió) hizo que su aporte
+  fuera revisable y evitó cambios inesperados en el repositorio.
 
 ## 12.3 Qué mejorar
 
-- ¿Qué decisión costó rehacer trabajo?
-- ¿Qué se entregó con menos calidad de la esperada y por qué?
+**Decisiones que costaron rehacer trabajo**
+
+- **Esperar respuestas del profesor.** Durante cuatro días dejamos abiertas cuatro preguntas (objetos de
+  valor con campos públicos, `Dockerfile`, formato del archivo para Becas y horario de los laboratorios)
+  y marcamos como «pendiente» todo lo que dependía de ellas. El 27/11 decidimos adoptar supuestos
+  documentados (acuerdos v1.3, sección 8) y tuvimos que actualizar las referencias en `docs/` y en el
+  código. Habría sido mejor adoptar los supuestos desde el primer día y cambiarlos solo si el profesor
+  indicaba otra cosa.
+- **Contratos aprobados después de programar.** Escribimos los casos de uso con las reglas que el
+  enunciado no define marcadas como propuestas, y el equipo las aprobó recién el 27/11 (acuerdos v1.4).
+  Por suerte ninguna cambió, pero si alguna se hubiera rechazado habríamos tenido que rehacer código y
+  pruebas del cierre de mes.
+- **Entorno de desarrollo no verificado al inicio.** En Windows la base de zonas horarias no viene
+  incluida y `python` en una de las máquinas era solo el acceso directo de la Microsoft Store. Lo
+  descubrimos al correr las primeras pruebas y tuvimos que agregar `tzdata` a las dependencias.
+- **Una regla de las pantallas que no se veía.** La casilla de aceptación del asistente aparecía aunque
+  debía estar oculta, porque el CSS anulaba el atributo `hidden`. Solo lo detectamos al probar las
+  pantallas en el navegador, no en el código.
+
+**Lo que se entregó con menos calidad de la esperada**
+
+- **El archivo para Becas es provisional.** Sin un formato institucional, el generador produce un CSV
+  propio. El puerto `GeneradorArchivoBecas` aísla el cambio, pero el formato real no está implementado.
+- **Las reglas de las pantallas están duplicadas.** El frontend simula en JavaScript las reglas del
+  núcleo para responder al instante. Si cambia un contrato, hay que actualizar los dos lados.
+- **El turno sin asignar solo existe en el diseño.** La entidad `Turno` del núcleo siempre tiene
+  responsable; los turnos que quedan sin asignar tras una baja están en la base de datos y en los
+  diagramas, pero no en el código.
+- **Las medidas de calidad no se midieron.** Los objetivos de rendimiento y disponibilidad de la sección
+  3 son de diseño; no hicimos pruebas de carga.
 
 ## 12.4 Uso de herramientas de IA
 
-Los acuerdos (§6.2) permiten el uso de agentes de IA con reglas explícitas. Describan cómo se usaron,
-cómo se revisó lo generado y qué tuvieron que corregir o rechazar.
+Cada integrante usó un agente de IA (Claude Code) sobre su propio caso de uso, como permiten los acuerdos
+(§6.2), con la misma documentación de partida: el enunciado, los acuerdos y una guía técnica por etapas.
+
+**Cómo se usó**
+
+- El agente trabajó **una etapa a la vez** y se detenía al final de cada una con un informe: archivos
+  modificados, decisiones tomadas, pruebas ejecutadas y riesgos. No avanzaba a la siguiente etapa sin
+  autorización explícita.
+- Las funciones de aptitud se hicieron primero, de modo que el código generado por el agente quedaba
+  vigilado desde el inicio por la regla de dependencia y el aislamiento del dominio.
+- El agente no hizo commits: cada integrante revisó lo generado y lo subió por Pull Request, con revisión
+  cruzada de otro integrante.
+
+**Cómo se revisó**
+
+- Cada poscondición y extensión de los contratos tiene su prueba, así que el revisor podía comprobar el
+  comportamiento con la suite y no solo leyendo el código.
+- Se verificaron a mano los cálculos sensibles: los montos del cierre con recargo y redondeo, y los
+  instantes 14, 15 y 16 minutos del vencimiento de una reserva.
+- Antes de entregar, se repitió la instalación siguiendo el README en una carpeta limpia y se validó el
+  script de la base de datos en PostgreSQL 14.
+
+**Qué se corrigió o rechazó**
+
+- Cuando el enunciado no definía una regla, el agente se detenía y pedía una decisión en lugar de
+  inventarla. Así surgieron las seis reglas que el equipo aprobó el 27/11 (acuerdos v1.4).
+- Se rechazó la interpretación de «una reserva activa» solo cuando se solapan: se mantuvo la lectura
+  literal del enunciado.
+- Se ajustaron las métricas de los escenarios de calidad y los estados de la oferta de turno que propuso
+  el agente.
+- El agente detectó problemas que no habíamos visto: la base de zonas horarias que falta en Windows y que
+  un bloque de disponibilidad no puede terminar a las 24:00.
+
+**Aprendizaje:** el agente fue útil cuando tenía contratos claros y reglas explícitas. Donde el enunciado
+era ambiguo, su valor estuvo en señalar la ambigüedad, no en resolverla.
 
 ## 12.5 Autoevaluación
 
 | Criterio | Puntaje (1 a 5) | Justificación |
 |---|---|---|
-| Cumplimiento del enunciado | | |
-| Calidad del diseño | | |
-| Calidad del código y las pruebas | | |
-| Colaboración y comunicación | | |
-| Gestión del tiempo | | |
+| Cumplimiento del enunciado | 5 | Los tres casos de uso funcionan de punta a punta, con pruebas por cada poscondición y extensión, dos funciones de aptitud, pantallas y README verificado en un entorno limpio. Las 15 secciones del documento de diseño están completas. |
+| Calidad del diseño | 4 | Arquitectura hexagonal con decisiones documentadas en 14 ADR, trazabilidad completa y base de datos validada en PostgreSQL 14. Restamos un punto porque el formato del archivo para Becas quedó provisional y algunas partes del diseño, como el turno sin asignar, no tienen contraparte en el código. |
+| Calidad del código y las pruebas | 5 | 303 pruebas que corren en menos de un segundo sin base de datos, entidades con invariantes y atributos privados, y los 42 códigos de los contratos cubiertos y verificados con un script. |
+| Colaboración y comunicación | 4 | Los acuerdos escritos y la revisión cruzada funcionaron bien. Restamos un punto porque varias decisiones se aprobaron tarde, el 27/11, después de programar con propuestas. |
+| Gestión del tiempo | 3 | Cumplimos el plan, pero esperar respuestas del profesor y aprobar los contratos tarde concentró trabajo en los últimos días, y la documentación se terminó justo antes de la entrega. |

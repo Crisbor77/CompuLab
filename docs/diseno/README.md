@@ -4,8 +4,9 @@ Entregable A del proyecto (ver `docs/enunciado.md`). Cada sección vive en su pr
 para que el equipo pueda repartirlas y revisarlas por separado. El material técnico que ya
 existe no se duplica: estas secciones lo enlazan.
 
-**Estado:** actualizado el 27 de noviembre de 2026. Los contratos y las decisiones (ADR) fueron
-aprobados por el equipo. Las secciones 12 y 13 son plantillas que completa cada integrante.
+**Estado:** actualizado el 29 de noviembre de 2026. Los contratos y las decisiones (ADR) fueron
+aprobados por el equipo. Las 15 secciones están completas, incluidas la evaluación grupal (12) y la
+bitácora de cada integrante (13).
 
 | # | Sección | Archivo |
 |---|---|---|
@@ -20,8 +21,8 @@ aprobados por el equipo. Las secciones 12 y 13 son plantillas que completa cada 
 | 9 | Comportamiento | [09-comportamiento.md](09-comportamiento.md) |
 | 10 | Patrones | [10-patrones.md](10-patrones.md) |
 | 11 | Trazabilidad | [11-trazabilidad.md](11-trazabilidad.md) |
-| 12 | Evaluación grupal | [12-evaluacion-grupal.md](12-evaluacion-grupal.md) (plantilla) |
-| 13 | Bitácora individual | [13-bitacora-individual.md](13-bitacora-individual.md) (plantilla) |
+| 12 | Evaluación grupal | [12-evaluacion-grupal.md](12-evaluacion-grupal.md)  |
+| 13 | Bitácora individual | [13-bitacora-individual.md](13-bitacora-individual.md) |
 | 14 | Descripción y justificación del diseño UX/UI | [14-ux-ui.md](14-ux-ui.md) |
 | 15 | Diseño de base de datos | [15-base-de-datos.md](15-base-de-datos.md) y [script SQL](../bd/compulab.sql) |
 
