@@ -29,7 +29,6 @@ constancia de ese uso aquí. El reparto coincide con la sección [12.1](12-evalu
 
 | Fecha | Actividad | Horas | Resultado | Uso de IA |
 |---|---|---|---|---|
-| 23/11/2026 | Reunión de acuerdos; PR de «ordenar base» con el README de 10 líneas | 2 | PR #1 integrado | — |
 | 23/11/2026 | Pasé el enunciado a Markdown y preparé un documento con los 9 problemas de la base del proyecto y una propuesta para cada uno, para revisión del equipo | 1,5 (aprox.) | `docs/enunciado.md` y documento de problemas y propuestas | Claude (chat) ordenó el enunciado y redactó el borrador; lo revisé y compartí con el equipo |
 | 23/11/2026 | Ordené la base del repositorio: moví el enunciado a `docs/` y dejé un README corto de 10 líneas. Abrí el PR #1 | 1 (aprox.) | README de 10 líneas verificado en un entorno limpio; PR #1 integrado a `main` | Claude (chat) me guió con los comandos de Git y probó el README en un entorno limpio |
 | 23–25/11/2026 | Escribí los acuerdos del equipo (versiones 1.0 a 1.2) con decisiones y observaciones: reparto de reglas, marcajes incompletos, reglas para usar IA y plan de trabajo | 2,5 (aprox.) | `acuerdos-compulab.md` v1.2 | Claude (chat) redactó cada versión según mis indicaciones; decidí qué observaciones incluir |
@@ -43,9 +42,8 @@ constancia de ese uso aquí. El reparto coincide con la sección [12.1](12-evalu
 | 28/11/2026 | Diseño de la base de datos en PostgreSQL 14 y su validación | 4 | `docs/bd/compulab.sql` y pruebas de restricciones en Docker | El agente propuso las restricciones `EXCLUDE`; las validé en PostgreSQL 14. |
 | 28/11/2026 | Pull Request #2 con los cambios de los acuerdos v1.3 y v1.4 | 0,5 (aprox.) | PR #2 integrado a `main` (`963bb9c`) | Ninguno en este paso |
 | 29/11/2026 | Sección 15 (base de datos) y revisión cruzada del PR de asignar turno | 2 | PR aprobado | — |
-| 29/11/2026 | Redacción de la bitácora individual | 1 | Esta bitácora | — |
 | 29/11/2026 | Escribí mi bitácora y la evaluación grupal, y repasé el código de los tres casos de uso para poder explicarlo | 1,5 (aprox.) | Secciones 12 y 13 completas | Claude (chat) me ayudó a ordenar el registro con el historial de commits; revisé el contenido |
-| | **Total registrado** | **38,5 (aprox.)** | | |
+| | **Total registrado** | **35,5 (aprox.)** | | |
 
 ## Mathias Viquez
 
